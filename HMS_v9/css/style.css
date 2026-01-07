@@ -1,0 +1,580 @@
+/* Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cairo:wght@400;600;700&display=swap');
+
+:root {
+    /* Primary Colors - Pastel Mint Green */
+    --primary: #57cc99;
+    --primary-dark: #38a375;
+    --primary-light: #80ed99;
+    --accent: #ff7f50;
+
+    /* Semantic Colors */
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+
+    /* Neutral Colors / Backgrounds */
+    --bg-body: #f3f4f6;
+    --bg-card: #ffffff;
+    --bg-sidebar: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --border-color: #e5e7eb;
+
+    /* Shadows & Radius */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --radius-md: 0.5rem;
+    --radius-lg: 1rem;
+
+    /* Layout */
+    --sidebar-width: 260px;
+    --header-height: 70px;
+}
+
+[data-theme="dark"] {
+    --bg-body: #111827;
+    --bg-card: #1f2937;
+    --bg-sidebar: #1f2937;
+    --text-main: #f9fafb;
+    --text-muted: #9ca3af;
+    --border-color: #374151;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+}
+
+/* --- Layout Structure --- */
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+#sidebar {
+    min-width: var(--sidebar-width);
+    max-width: var(--sidebar-width);
+    background: var(--bg-sidebar);
+    color: var(--text-main);
+    transition: margin-left 0.3s ease-in-out;
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--border-color);
+}
+
+#sidebar.active {
+    margin-left: calc(var(--sidebar-width) * -1);
+}
+
+#content {
+    width: auto;
+    flex-grow: 1;
+    margin-left: var(--sidebar-width);
+    padding: 20px;
+    min-height: 100vh;
+    transition: margin 0.3s ease-in-out;
+}
+
+#sidebar.active+#content {
+    margin-left: 0;
+}
+
+/* Sidebar Elements */
+.sidebar-header {
+    padding: 20px;
+    background: var(--primary);
+    color: white;
+    text-align: center;
+}
+
+.sidebar-logo {
+    width: 60px;
+    height: auto;
+    margin-bottom: 10px;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+ul.components {
+    padding: 20px 0;
+}
+
+ul.components li {
+    padding: 5px 15px;
+}
+
+ul.components li a {
+    padding: 10px 15px;
+    font-size: 1rem;
+    display: block;
+    color: var(--text-main);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+ul.components li a:hover,
+ul.components li a.active {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+[data-theme="dark"] ul.components li a:hover,
+[data-theme="dark"] ul.components li a.active {
+    background-color: var(--primary-dark);
+}
+
+ul.components li a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+/* --- Header / Navbar --- */
+.navbar {
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 10px 20px;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border-color);
+}
+
+.navbar .btn-primary {
+    background: var(--primary);
+    border: none;
+    padding: 8px 12px;
+}
+
+.navbar .btn-outline-secondary {
+    color: var(--text-muted);
+    border-color: var(--border-color);
+}
+
+.navbar .btn-outline-secondary:hover,
+.navbar .btn-outline-secondary:focus,
+.navbar .btn-outline-secondary:active,
+.navbar .btn-outline-secondary.show {
+    background: var(--bg-body);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+/* --- Cards --- */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 1.5rem;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* --- Dashboard Specifics --- */
+.card-counter {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    height: 140px;
+}
+
+.card-counter .count-numbers {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.card-counter .count-name {
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.card-counter i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 4rem;
+    opacity: 0.1;
+    color: var(--text-main);
+}
+
+/* Text Colors for Counters */
+.text-primary {
+    color: var(--primary) !important;
+}
+
+.text-success {
+    color: var(--success) !important;
+}
+
+.text-info {
+    color: var(--info) !important;
+}
+
+.text-warning {
+    color: var(--warning) !important;
+}
+
+.text-danger {
+    color: var(--danger) !important;
+}
+
+.text-secondary {
+    color: var(--text-muted) !important;
+}
+
+.text-pink {
+    color: #e83e8c !important;
+}
+
+
+/* --- Tables --- */
+.table-responsive {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.table {
+    margin-bottom: 0;
+    color: var(--text-main);
+}
+
+.table thead th {
+    background: var(--bg-body);
+    border-bottom: 2px solid var(--border-color);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    padding: 12px 15px;
+}
+
+.table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-hover tbody tr:hover {
+    background-color: var(--bg-body);
+}
+
+/* --- Forms & Modals --- */
+.modal-content {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+}
+
+.form-control,
+.form-select {
+    background-color: var(--bg-body);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: var(--radius-md);
+    padding: 0.6rem 1rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--bg-card);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(0, 128, 128, 0.2);
+    color: var(--text-main);
+}
+
+/* --- Login Page --- */
+.login-body {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    background: white;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-logo-img {
+    width: 80px;
+    margin-bottom: 1rem;
+}
+
+/* RTL Support */
+body.rtl {
+    direction: rtl;
+    font-family: 'Cairo', sans-serif;
+}
+
+body.rtl .wrapper {
+    flex-direction: row-reverse;
+}
+
+body.rtl #sidebar {
+    border-right: none;
+    border-left: 1px solid var(--border-color);
+    left: auto;
+    right: 0;
+}
+
+body.rtl #content {
+    margin-left: 0;
+    margin-right: var(--sidebar-width);
+}
+
+body.rtl #sidebar.active {
+    margin-right: calc(var(--sidebar-width) * -1);
+    margin-left: 0;
+}
+
+body.rtl #sidebar.active+#content {
+    margin-right: 0;
+}
+
+body.rtl ul.components li a i {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+body.rtl .card-counter {
+    text-align: right;
+}
+
+body.rtl .card-counter i {
+    right: auto;
+    left: 15px;
+}
+
+/* Fix for Select Dropdown Arrow in RTL - Move arrow to left */
+body.rtl .form-select {
+    background-position: left 0.75rem center;
+    padding-left: 2.25rem;
+    padding-right: 1rem;
+}
+
+/* Fix for Modal Close Button in RTL - Move to left */
+body.rtl .modal-header .btn-close {
+    margin-left: -0.5rem;
+    margin-right: auto;
+}
+
+/* Chart container fix for RTL - prevent chart overflow */
+body.rtl .card-body {
+    direction: ltr;
+    /* Keep charts LTR to prevent calculation issues */
+}
+
+body.rtl .card-body canvas {
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+body.rtl .card-header {
+    direction: rtl;
+    text-align: right;
+}
+
+body.rtl .navbar {
+    flex-direction: row-reverse;
+}
+
+body.rtl .ms-auto {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+
+body.rtl .dropdown-menu-end {
+    left: 0 !important;
+    right: auto !important;
+}
+
+/* Chart container constraints - prevent resize on language switch */
+.card-body canvas {
+    max-height: 300px !important;
+}
+
+body.rtl .chart-container,
+body.rtl .card-body {
+    overflow: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #sidebar {
+        margin-left: calc(var(--sidebar-width) * -1);
+    }
+
+    #sidebar.active {
+        margin-left: 0;
+    }
+
+    #content {
+        margin-left: 0;
+    }
+
+    #sidebar.active+#content {
+        margin-left: 0;
+        opacity: 0.3;
+        pointer-events: none;
+    }
+}
+
+/* --- Dark Mode Fixes --- */
+[data-theme="dark"] .bg-white {
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+}
+
+[data-theme="dark"] .card-header {
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .table {
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .table tbody,
+[data-theme="dark"] .table tr,
+[data-theme="dark"] .table td {
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .table-hover tbody tr:hover {
+    background-color: var(--primary-dark) !important;
+    color: white !important;
+}
+
+[data-theme="dark"] .glass {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+/* --- Doctors Module Specific Dark Mode Fix --- */
+[data-theme="dark"] #doctorsGrid .card-title,
+[data-theme="dark"] #doctorsGrid .text-muted,
+[data-theme="dark"] #doctorsGrid label,
+[data-theme="dark"] #doctorsGrid input,
+[data-theme="dark"] #doctorsGrid select,
+[data-theme="dark"] #doctorModal .modal-title,
+[data-theme="dark"] #doctorModal label,
+[data-theme="dark"] #doctorModal .form-control,
+[data-theme="dark"] #doctorModal .form-select {
+    color: var(--text-main) !important;
+}
+
+/* --- Services Module Specific Dark Mode Fix --- */
+[data-theme="dark"] #servicesGrid .card-title,
+[data-theme="dark"] #servicesGrid .card-subtitle,
+[data-theme="dark"] #servicesGrid .card-text,
+[data-theme="dark"] #servicesGrid label,
+[data-theme="dark"] #serviceModal .modal-title,
+[data-theme="dark"] #serviceModal label,
+[data-theme="dark"] #serviceModal .form-control,
+[data-theme="dark"] #serviceModal textarea {
+    color: var(--text-main) !important;
+}
+
+/* Fix Bootstrap outline-dark button visibility in Dark Mode */
+[data-theme="dark"] .btn-outline-dark {
+    color: var(--text-main);
+    border-color: var(--text-muted);
+}
+
+
+[data-theme="dark"] .btn-outline-dark:hover {
+    background-color: var(--text-muted);
+    color: white;
+}
+
+/* Fix Sidebar Text in Dark Mode */
+[data-theme="dark"] #sidebar ul.components li a {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] #sidebar ul.components li a:hover,
+[data-theme="dark"] #sidebar ul.components li a.active {
+    color: var(--primary) !important;
+    /* Keep active/hover distinct if needed, or white if preferred. Going with primary for contrast */
+}
+
+/* Fix Dropdown Menus in Dark Mode */
+[data-theme="dark"] .dropdown-menu {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .dropdown-item:hover,
+[data-theme="dark"] .dropdown-item:focus {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+}
